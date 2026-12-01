@@ -103,3 +103,14 @@ class TestArchive(object):
     def test_get_directories_re(self, i, r, f, c, expected):
         with self.a[i] as a:
             assert set(a.get_directories_re(r, f, c)) == set(expected)
+
+
+def test_archive_imports_without_sre_constants(monkeypatch):
+    # Python 3.15 removed the deprecated sre_constants module.
+    import importlib
+    import sys
+
+    import pyp2rpm.archive
+
+    monkeypatch.setitem(sys.modules, 'sre_constants', None)
+    importlib.reload(pyp2rpm.archive)

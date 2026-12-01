@@ -3,7 +3,6 @@ import locale
 import logging
 import os
 import re
-import sre_constants
 import sys
 
 from zipfile import ZipFile, ZipInfo
@@ -230,7 +229,7 @@ class Archive(object):
                 compiled_re = re.compile(file_re, re.I)
             else:
                 compiled_re = re.compile(file_re)
-        except sre_constants.error:
+        except re.error:
             logger.error("Failed to compile regex: {}.".format(file_re))
             return []
 
